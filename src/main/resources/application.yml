@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/micro_db
+    username: password
+    password: password
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.spatial.dialect.postgis.PostgisPGDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true

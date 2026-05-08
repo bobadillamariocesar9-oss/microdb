@@ -1,11 +1,13 @@
 package com.precioservice.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "productos")
@@ -39,4 +41,7 @@ public class Producto {
     protected void onCreate() {
         this.fechaCreacion = LocalDateTime.now();
     }
+    @JsonIgnore // <--- AGREGÁ ESTO
+    @OneToMany(mappedBy = "producto")
+    private List<PrecioInventario> precios;
 }
